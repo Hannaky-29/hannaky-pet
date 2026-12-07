@@ -4,43 +4,47 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Clase utilitaria para gestionar la conexión a la base de datos MariaDB.
- * Proyecto: Hannaky Pet - Sistema de Gestión Veterinaria.
- * Base de datos: hannaky_pet_db | Usuario: hannaky
- *
- * @author María Araceli Maluche Páez
- */
 public class ConexionBD {
 
-    // URL de conexión JDBC para MariaDB local
-    private static final String URL = "jdbc:mariadb://localhost:3306/hannaky_pet_db";
-    private static final String USUARIO = "hannaky";
-    private static final String CONTRASENA = "172702";
+    private static final String URL = obtenerVariable(
+        "DB_URL",
+        "jdbc:mariadb://localhost:3306/hannaky_pet_db"
+    );
 
-    // Carga el driver una sola vez al inicializar la clase
+    private static final String USUARIO = obtenerVariableObligatoria("DB_USER");
+    private static final String CONTRASENA = obtenerVariableObligatoria("DB_PASSWORD");
+
     static {
         try {
             Class.forName("org.mariadb.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-            System.err.println("Error: No se encontró el driver de MariaDB.");
-            e.printStackTrace();
+            throw new ExceptionInInitializerError(
+                "No se encontró el driver de MariaDB."
+            );
         }
     }
 
-    /**
-     * Obtiene una conexión activa a la base de datos.
-     * @return Connection objeto de conexión JDBC.
-     * @throws SQLException si falla la conexión.
-     */
+    private static String obtenerVariable(String nombre, String valorPorDefecto) {
+        String valor = System.getenv(nombre);
+        return (valor == null || valor.isBlank()) ? valorPorDefecto : valor;
+    }
+
+    private static String obtenerVariableObligatoria(String nombre) {
+        String valor = System.getenv(nombre);
+
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalStateException(
+                "No está configurada la variable de entorno " + nombre
+            );
+        }
+
+        return valor;
+    }
+
     public static Connection obtenerConexion() throws SQLException {
         return DriverManager.getConnection(URL, USUARIO, CONTRASENA);
     }
 
-    /**
-     * Cierra una conexión de forma segura.
-     * @param conn Conexión a cerrar.
-     */
     public static void cerrarConexion(Connection conn) {
         if (conn != null) {
             try {
