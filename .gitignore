@@ -1,2 +1,6 @@
 target/
 .vscode/
+
+# Dependencias y compilación de React
+node_modules/
+dist/
