@@ -1,6 +1,9 @@
 target/
+/target/
 .vscode/
-
-# Dependencias y compilación de React
 node_modules/
 dist/
+*.war
+.env
+
+# Dependencias y archivos generados
