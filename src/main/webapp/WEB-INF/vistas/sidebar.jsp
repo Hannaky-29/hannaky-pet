@@ -1,4 +1,3 @@
-
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!-- Menú lateral unificado para todos los módulos -->
 <aside class="sidebar">
@@ -14,23 +13,20 @@
 
     <!-- Gestión de mascotas -->
     <a class="nav ${pageContext.request.requestURI.contains('mascotas') ? 'active' : ''}"
-       href="${pageContext.request.contextPath}/mascotas"
-       style="${pageContext.request.requestURI.contains('mascotas') ? '' : 'background:transparent;margin-bottom:6px;'}">
-       Gestión de mascotas
+       href="${pageContext.request.contextPath}/mascotas">
+        Gestión de mascotas
     </a>
 
     <!-- Calendario de vacunas -->
     <a class="nav ${pageContext.request.requestURI.contains('vacunas') ? 'active' : ''}"
-       href="${pageContext.request.contextPath}/vacunas"
-       style="${pageContext.request.requestURI.contains('vacunas') ? '' : 'background:transparent;margin-bottom:6px;'}">
-       Calendario de vacunas
+       href="${pageContext.request.contextPath}/vacunas">
+        Calendario de vacunas
     </a>
 
     <!-- Agenda de citas -->
     <a class="nav ${pageContext.request.requestURI.contains('/agenda') ? 'active' : ''}"
-       href="${pageContext.request.contextPath}/agenda/"
-       style="${pageContext.request.requestURI.contains('/agenda') ? '' : 'background:transparent;'}">
-       Agenda de citas
+       href="${pageContext.request.contextPath}/agenda/">
+        Agenda de citas
     </a>
 
     <div class="side-bottom">
