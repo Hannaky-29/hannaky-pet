@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 
 import AgendaHeader from "./components/Header/AgendaHeader";
@@ -15,6 +14,9 @@ import {
 } from "./services/citasService";
 
 import "./App.css";
+
+// Obtiene automáticamente el contexto de la aplicación en Tomcat.
+const contextoTomcat = window.location.pathname.replace(/\/agenda\/?$/, "");
 
 function App() {
     const [citas, setCitas] = useState([]);
@@ -66,55 +68,107 @@ function App() {
     };
 
     return (
-        <main className="agenda-container">
-            <AgendaHeader
-                onNewAppointment={() => {
-                    setMensaje("");
-                    setMostrarFormulario(true);
-                }}
-            />
+        <div className="agenda-shell">
+            <aside className="agenda-sidebar">
+                <a
+                    href={`${contextoTomcat}/`}
+                    className="agenda-sidebar__brand"
+                >
+                    <span className="agenda-sidebar__logo">H</span>
 
-            <AlertMessage
-                type="success"
-                message={mensaje}
-                onClose={() => setMensaje("")}
-            />
+                    <span className="agenda-sidebar__brand-text">
+                        <strong>Hannaky Pet</strong>
+                        <small>Salud y bienestar animal</small>
+                    </span>
+                </a>
 
-            <AlertMessage
-                type="error"
-                message={error}
-                onClose={() => setError("")}
-            />
+                <span className="agenda-sidebar__label">
+                    MÓDULOS DEL SISTEMA
+                </span>
 
-            {mostrarFormulario && (
-                <section className="appointment-form-container">
-                    <CitaForm
-                        mascotas={mascotas}
-                        onSubmit={manejarNuevaCita}
-                        onCancel={() => setMostrarFormulario(false)}
-                    />
-                </section>
-            )}
+                <nav className="agenda-sidebar__navigation">
+                    <a href={`${contextoTomcat}/`}>
+                        Inicio
+                    </a>
 
-            <ResumenCitas citas={citas} />
+                    <a href={`${contextoTomcat}/mascotas`}>
+                        Gestión de mascotas
+                    </a>
 
-            {cargando ? (
-                <p className="agenda-loading">
-                    Cargando información de la agenda...
-                </p>
-            ) : (
-                <div className="agenda-content">
-                    <Calendario
-                        onDateSelect={setFechaSeleccionada}
-                    />
+                    <a href={`${contextoTomcat}/vacunas`}>
+                        Calendario de vacunas
+                    </a>
 
-                    <CitasDelDia
-                        citas={citas}
-                        fechaSeleccionada={fechaSeleccionada}
-                    />
+                    <a
+                        href={`${contextoTomcat}/agenda/`}
+                        className="agenda-sidebar__link--active"
+                        aria-current="page"
+                    >
+                        Agenda de citas
+                    </a>
+                </nav>
+
+                <div className="agenda-sidebar__footer">
+                    <strong>Cuidado responsable</strong>
+                    <p>
+                        Administra las mascotas, sus vacunas y las citas
+                        veterinarias.
+                    </p>
                 </div>
-            )}
-        </main>
+            </aside>
+
+            <main className="agenda-main">
+                <div className="agenda-container">
+                    <AgendaHeader
+                        onNewAppointment={() => {
+                            setMensaje("");
+                            setMostrarFormulario(true);
+                        }}
+                    />
+
+                    <AlertMessage
+                        type="success"
+                        message={mensaje}
+                        onClose={() => setMensaje("")}
+                    />
+
+                    <AlertMessage
+                        type="error"
+                        message={error}
+                        onClose={() => setError("")}
+                    />
+
+                    {mostrarFormulario && (
+                        <section className="appointment-form-container">
+                            <CitaForm
+                                mascotas={mascotas}
+                                onSubmit={manejarNuevaCita}
+                                onCancel={() => setMostrarFormulario(false)}
+                            />
+                        </section>
+                    )}
+
+                    <ResumenCitas citas={citas} />
+
+                    {cargando ? (
+                        <p className="agenda-loading">
+                            Cargando información de la agenda...
+                        </p>
+                    ) : (
+                        <div className="agenda-content">
+                            <Calendario
+                                onDateSelect={setFechaSeleccionada}
+                            />
+
+                            <CitasDelDia
+                                citas={citas}
+                                fechaSeleccionada={fechaSeleccionada}
+                            />
+                        </div>
+                    )}
+                </div>
+            </main>
+        </div>
     );
 }
 

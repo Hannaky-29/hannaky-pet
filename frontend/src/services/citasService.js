@@ -1,6 +1,8 @@
+const API_URL = "../api";
 
-const API_URL = "/api";
-
+/**
+ * Realiza las solicitudes HTTP al backend de HannakyPet.
+ */
 async function solicitar(url, opciones = {}) {
     const respuesta = await fetch(url, {
         headers: {
@@ -18,6 +20,7 @@ async function solicitar(url, opciones = {}) {
         );
     }
 
+    // Las respuestas HTTP 204 no contienen información.
     if (respuesta.status === 204) {
         return null;
     }
@@ -25,17 +28,23 @@ async function solicitar(url, opciones = {}) {
     return respuesta.json();
 }
 
-// Consultar todas las citas.
+/**
+ * Obtiene todas las citas registradas.
+ */
 export function obtenerCitas() {
     return solicitar(`${API_URL}/citas`);
 }
 
-// Consultar las mascotas registradas.
+/**
+ * Obtiene las mascotas registradas.
+ */
 export function obtenerMascotas() {
     return solicitar(`${API_URL}/mascotas`);
 }
 
-// Registrar una nueva cita.
+/**
+ * Registra una nueva cita.
+ */
 export function crearCita(cita) {
     return solicitar(`${API_URL}/citas`, {
         method: "POST",
@@ -43,7 +52,9 @@ export function crearCita(cita) {
     });
 }
 
-// Actualizar una cita existente.
+/**
+ * Actualiza una cita existente.
+ */
 export function actualizarCita(id, cita) {
     return solicitar(`${API_URL}/citas/${id}`, {
         method: "PUT",
@@ -51,7 +62,9 @@ export function actualizarCita(id, cita) {
     });
 }
 
-// Eliminar una cita.
+/**
+ * Elimina una cita por su identificador.
+ */
 export function eliminarCita(id) {
     return solicitar(`${API_URL}/citas/${id}`, {
         method: "DELETE",

@@ -630,3 +630,178 @@
         width: 100%;
     }
 }
+
+/* =========================================
+   NAVEGACIÓN GENERAL DE HANNAKY PET
+========================================= */
+
+.agenda-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--color-background, #f4f6fb);
+}
+
+.agenda-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: 210px;
+    min-height: 100vh;
+    padding: 24px 15px;
+    background: #222f4b;
+    color: #fff;
+}
+
+.agenda-sidebar__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 5px 42px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.agenda-sidebar__logo {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 11px;
+    background: #6078df;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.agenda-sidebar__brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.agenda-sidebar__brand-text strong {
+    font-size: 14px;
+}
+
+.agenda-sidebar__brand-text small {
+    color: #aeb9d0;
+    font-size: 10px;
+}
+
+.agenda-sidebar__label {
+    margin: 0 8px 15px;
+    color: #8996b0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.agenda-sidebar__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.agenda-sidebar__navigation a {
+    display: block;
+    padding: 12px 11px;
+    border-radius: 9px;
+    color: #e2e8f4;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.agenda-sidebar__navigation a:hover {
+    background: #34415e;
+    color: #fff;
+}
+
+.agenda-sidebar__navigation a.agenda-sidebar__link--active {
+    background: #34415e;
+    color: #fff;
+}
+
+.agenda-sidebar__footer {
+    margin-top: auto;
+    padding: 15px 12px;
+    border: 1px solid #3b4967;
+    border-radius: 10px;
+    background: #2b3854;
+}
+
+.agenda-sidebar__footer strong {
+    font-size: 10px;
+}
+
+.agenda-sidebar__footer p {
+    margin: 10px 0 0;
+    color: #aeb9d0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.agenda-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 210px;
+}
+
+.agenda-main .agenda-container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    padding: 42px 28px;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVE
+========================================= */
+
+@media (max-width: 760px) {
+    .agenda-sidebar {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .agenda-sidebar__brand {
+        margin-bottom: 18px;
+    }
+
+    .agenda-sidebar__label {
+        margin-bottom: 8px;
+    }
+
+    .agenda-sidebar__navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .agenda-sidebar__navigation a {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    .agenda-sidebar__footer {
+        display: none;
+    }
+
+    .agenda-shell {
+        flex-direction: column;
+    }
+
+    .agenda-main {
+        margin-left: 0;
+    }
+
+    .agenda-main .agenda-container {
+        padding: 25px 16px;
+    }
+}
