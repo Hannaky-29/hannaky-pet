@@ -18,3 +18,39 @@
     background: #2a3755;
     margin-bottom: 0;
 }
+
+/* Cierre de sesión */
+.logout-form {
+    margin-top: 20px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ffffff30;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #ffffff12;
+    border-color: #ffffff60;
+}
+
+@media(max-width:760px) {
+    .logout-button {
+        font-size: 0;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .logout-button::after {
+        content: "↪";
+        font-size: 18px;
+    }
+}

@@ -29,6 +29,15 @@
         Agenda de citas
     </a>
 
+    <!-- Cierre de sesión -->
+    <form action="${pageContext.request.contextPath}/logout"
+          method="post"
+          class="logout-form">
+        <button type="submit" class="logout-button">
+            Cerrar sesión
+        </button>
+    </form>
+
     <div class="side-bottom">
         <strong>Cuidado responsable</strong>
         <p>Administra las mascotas, sus vacunas y las citas veterinarias.</p>
