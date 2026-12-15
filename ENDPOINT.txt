@@ -1,0 +1,62 @@
+Aplicación: HannakyPet
+    Base URL local: http://localhost:8080/hannaky-pet
+    Formato de intercambio: JSON
+    Método HTTP: POST
+    Content-Type: application/json
+
+    1. REGISTRO DE USUARIO
+        Endpoint: POST http://localhost:8080/hannaky-pet/auth/register
+
+        Descripción:
+            Registra un usuario nuevo en el sistema de autenticación.
+
+                Cuerpo de la solicitud (JSON):
+                {
+                "usuario": "nombre_usuario",
+                "contrasena": "clave_de_prueba"
+                }
+
+            Respuestas observadas/definidas por la implementación:
+                - 201 Created: usuario registrado correctamente.
+                {"mensaje": "Usuario registrado correctamente."}
+                - 400 Bad Request: faltan usuario o contraseña, o los datos no cumplen las validaciones.
+                {"mensaje": "Usuario y contraseña son obligatorios."}  (cuando ambos campos están vacíos)
+                - 409 Conflict: el usuario ya está registrado.
+                {"mensaje": "El usuario ya está registrado."}
+                - 500 Internal Server Error: error interno al procesar la operación.
+
+     2. INICIO DE SESIÓN
+        Endpoint: POST http://localhost:8080/hannaky-pet/auth/login
+
+        Descripción:
+            Verifica las credenciales enviadas por el usuario.
+
+                Cuerpo de la solicitud (JSON):
+                {
+                "usuario": "nombre_usuario",
+                "contrasena": "clave_de_prueba"
+                }
+
+        Respuestas observadas/definidas por la implementación:
+                - 200 OK: autenticación satisfactoria.
+                {"mensaje": "Autenticación satisfactoria."}
+                - 400 Bad Request: faltan usuario o contraseña.
+                - 401 Unauthorized: credenciales incorrectas.
+                {"mensaje": "Credenciales incorrectas."}
+                - 500 Internal Server Error: error interno al procesar la operación.
+
+     3. VALIDACIONES
+        - El objeto JSON debe incluir los campos "usuario" y "contrasena".
+        - El nombre de usuario admite hasta 80 caracteres.
+        - La contraseña debe tener al menos 8 caracteres.
+        - Las contraseñas se procesan mediante PBKDF2WithHmacSHA256, según la implementación de autenticación.
+
+    4. RESUMEN DE PRUEBAS REALIZADAS EN POSTMAN
+        1) POST /auth/register – registro exitoso: 201 Created.
+        2) POST /auth/login – inicio de sesión correcto: 200 OK.
+        3) POST /auth/login – contraseña incorrecta: 401 Unauthorized.
+        4) POST /auth/register – registro duplicado: 409 Conflict.
+        5) POST /auth/register – campos vacíos: 400 Bad Request.
+
+Nota:
+La URL con localhost corresponde al entorno local de pruebas. Para consumir la API desde otro equipo, se debe configurar una dirección de servidor accesible y mantener el contexto de despliegue correspondiente.

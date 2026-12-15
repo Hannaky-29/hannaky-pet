@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/hannaky-pet/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "usuario": "",
+      "contrasena": ""
+    }
+order: 5000

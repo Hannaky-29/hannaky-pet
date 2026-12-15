@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/hannaky-pet/auth/register
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "usuario": "prueba_api_video_2026",
+      "contrasena": "{{testPassword}}"
+    }
+order: 4000
